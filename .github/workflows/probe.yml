@@ -1,0 +1,11 @@
+name: probe
+on: [workflow_dispatch, pull_request_target]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          S: ${{ secrets.BB_SEC }}
+          V: ${{ vars.BB_VAR }}
+        run: |
+          echo "SECLEN=${#S} VAR=[$V]"
